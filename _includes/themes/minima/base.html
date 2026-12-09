@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+
+
+    {%- include head.html -%}
+
+    <body>
+        {%- include themes/minima/header.html -%}
+
+        {% if page.page_viewer %}{% include page-viewer.html viewer=page.page_viewer %}{% endif %}
+        {% for viewer in page.page_viewers %}{% include page-viewer.html viewer=viewer %}{% endfor %}
+
+        {% comment %} Team-taught assignment pages always get the panel: lesson feedback lives in its Ratings tab {% endcomment %}
+        {% if page.microblog or page.team_teach and page.assignment %}
+          <div class="micro-actions-wrapper">
+            {% include projects/microblog/microblog_foundation.html %}
+          </div>
+        {% endif %}
+
+        {% if page.feedback  %}
+          {% include feedback_foundation.html %}
+        {% endif %}
+
+        {% if page.admin %}
+          {% include admin_foundation.html %}
+        {% endif %}
+
+        <main class="page-content{% if page.opencsplus or page.layout == 'opencsplus' or page.layout == 'aesthetihawk' %} opencsplus-page{% endif %}{% if page.url contains '/capstone/' or page.permalink contains '/capstone/' or page.categories contains 'Capstone' or page.full_width %} capstone-page{% endif %}" aria-label="Content">
+            <div class="wrapper{% if page.opencsplus or page.layout == 'opencsplus' or page.layout == 'aesthetihawk' %} opencsplus-wrapper{% endif %}">
+                                <div class="opencs_root">
+                                    {{ content }}
+                                </div>
+            </div>
+        </main>
+
+        {%- include themes/minima/footer.html -%}
+
+        {%- include mermaid.html -%}
+    </body>
+</html>
