@@ -17,11 +17,25 @@ capstone_project:
   image: "/images/capstone/sfi-foundation-2026-27.png"
   description: "A CSP capstone continuing the SFI Foundation modernization prototype with searchable safety standards, ML-assisted spec matching, browser-based equipment detection, personal gear tracking, and staff management tools."
   team: "Ruhaan Bansal, Arya Taghavi Zargar, Deyar Raissadat, Ishan Jha, Ishan Khandelwal, Vayun Shekhar"
+<<<<<<< HEAD
   links:
     frontend: "https://github.com/ruhaanb622/SFI-Frontend"
     backend: "https://github.com/ruhaanb622/SFI-Backend"
 ---
 
+=======
+  product_owner: "Ishan"
+  scrum_master: "Ruhann"
+  team_group: "SFI Foundation"
+  links:
+    frontend: "https://github.com/SFI-Foundation/Frontend"
+    backend: "https://github.com/SFI-Foundation/Backend"
+    demo: "https://sfi-foundation.github.io/Frontend/"
+---
+
+{% include projects/capstone/capstone-team-chat.html calendar_first=true %}
+
+>>>>>>> upstream/main
 > **Student capstone · In development.** This project explores a clearer way to discover and organize motorsports safety information. It is not an official SFI Foundation product and does not replace official SFI standards, labels, or PDF documents.
 
 <div class="ocs__grid ocs__grid--standard cols-2">
@@ -225,7 +239,11 @@ This is SFI Foundation's public contact information. For feedback on this studen
     </div>
     <div class="ocs__grid-cell ocs__grid-cell--accent">
         <strong>Ishan Jha</strong>
+<<<<<<< HEAD
         <p>Scrum Master</p>
+=======
+        <p>Developer</p>
+>>>>>>> upstream/main
     </div>
     <div class="ocs__grid-cell">
         <strong>Deyar Raissadat</strong>

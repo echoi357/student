@@ -10,8 +10,13 @@ the backend endpoints each part calls, and how it's tested.
 
 ## Flask only or Flask + Spring
 
+<<<<<<< HEAD
 The OCS kit runs with Flask only (`spring: false`, OCS for Business, single login) or
 with Flask and Spring (`spring: true`, OCS for Education, dual login). How sign-up,
+=======
+The OCS kit runs with Flask only (`spring: false`, Website, single login) or
+with Flask and Spring (`spring: true`, Business and Education, dual login). How sign-up,
+>>>>>>> upstream/main
 sign-in and logout work in each is in the
 [Login README](../login/README.md#flask-only-or-flask--spring).
 
@@ -34,6 +39,13 @@ The page leaves the Spring cards out, and its starter picks the profile class on
 with Spring. The modules ask the profile, never `springEnabled` (see
 [Profile classes](docs/ARCHITECTURE.md#profile-classes)).
 
+<<<<<<< HEAD
+=======
+When `courses_enabled: false` (Business), Profile omits High school, Student ID,
+Classes and the Classes setup step. It neither changes the saved school fields nor
+loads classes or synchronizes course groups. Omitting the setting keeps school behavior.
+
+>>>>>>> upstream/main
 ### Try it
 
 - Flask + Spring: keep `spring: true` and run `make`. Run Flask on `localhost:8587` and
@@ -64,7 +76,11 @@ cached outputs, while `make clean` and republishing handle project directories
 The page's starter script imports `assets/js/api/config.js` and Login's
 `assets/js/login/backend.js` with `{{ site.baseurl }}`, builds the profile with
 `createProfile(createBackends({ pythonURI, javaURI, fetchOptions, springEnabled }))`,
+<<<<<<< HEAD
 and passes it to `initProfilePage({ profile })`. The Gist include imports `javaURI` the
+=======
+and passes it and the `courses_enabled` setting to `initProfilePage`. The Gist include imports `javaURI` the
+>>>>>>> upstream/main
 same way. The AI connections include passes both `javaURI` and shared `fetchOptions`
 from that configuration; requests override only the method, cache (`no-store`) and
 save body. The modules import each other only with `./` paths, so moving this folder
@@ -82,7 +98,12 @@ test from this system's `tests/` folder.
   `FlaskProfile` never calls Spring, and the failure texts.
 - `node --test tests/profile_page.test.mjs`: the whole page on the Messages system's fake
   DOM, with fake Flask and Spring servers. A Flask-only page sends nothing to Spring,
+<<<<<<< HEAD
   from loading to every save, and every status text is the one the page always showed.
+=======
+  from loading to every save. With courses disabled, account edits preserve school fields
+  and do not request classes or synchronize groups.
+>>>>>>> upstream/main
 - `node --test tests/profile_starter.test.mjs`: each name the page's starter imports is
   exported by the file published at that path, and the modules import only `./` files.
 - The optional [Onboarding system](../onboarding/README.md) owns the Pathway evidence

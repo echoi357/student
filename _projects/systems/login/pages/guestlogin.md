@@ -63,7 +63,11 @@ show_reading_time: false
 </div>
 
 <script type="module">
+<<<<<<< HEAD
     import { login, pythonURI, javaURI, fetchOptions } from '{{site.baseurl}}/assets/js/api/config.js';
+=======
+    import { login, pythonURI, javaURI, fetchOptions, springEnabled } from '{{site.baseurl}}/assets/js/api/config.js';
+>>>>>>> upstream/main
     import { SPRING_PASSWORD_RULES, meetsSpringPasswordRules, attachPasswordChecklist } from '{{site.baseurl}}/assets/js/api/passwordRules.js';
 
     let signupFormData = {};
@@ -252,8 +256,13 @@ show_reading_time: false
 
     // Function to handle both Python and Java login simultaneously
     window.loginBoth = function () {
+<<<<<<< HEAD
     pythonLogin();
     javaLogin();  // Call Java login
+=======
+    window.pythonLogin();
+    if (springEnabled) window.javaLogin();
+>>>>>>> upstream/main
 };
     // Function to handle Python login
     window.pythonLogin = function () {
@@ -272,6 +281,10 @@ show_reading_time: false
     }
     // Function to handle Java login
     window.javaLogin = function () {
+<<<<<<< HEAD
+=======
+    if (!springEnabled) return;
+>>>>>>> upstream/main
     const loginURL = `${javaURI}/authenticate`;
     const databaseURL = `${javaURI}/api/person/get`;
     const userCredentials = JSON.stringify({
@@ -293,7 +306,11 @@ show_reading_time: false
         })
         .then(data => {
             console.log("Login successful!", data);
+<<<<<<< HEAD
             window.location.href = '{{site.baseurl}}/profile';
+=======
+            window.location.href = {% if site.profile_enabled == false %}'{{site.baseurl}}/'{% else %}'{{site.baseurl}}/profile'{% endif %};
+>>>>>>> upstream/main
             // Fetch database after login success using fetchOptions
             return fetch(databaseURL, fetchOptions);
         })
@@ -320,7 +337,11 @@ show_reading_time: false
                 return response.json();
             })
             .then(data => {
+<<<<<<< HEAD
                 window.location.href = '{{site.baseurl}}/profile';
+=======
+                window.location.href = {% if site.profile_enabled == false %}'{{site.baseurl}}/'{% else %}'{{site.baseurl}}/profile'{% endif %};
+>>>>>>> upstream/main
             })
             .catch(error => {
                 document.getElementById("message").textContent = `Error: ${error.message}`;

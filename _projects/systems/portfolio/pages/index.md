@@ -7,6 +7,7 @@ permalink: /
 ---
 <script>
   window.location.replace({{ '/gamify' | relative_url | jsonify }});
+<<<<<<< HEAD
 
   <h1>🎄 Christmas Clicker 🎄</h1>
   <p>Gifts: <strong id="gifts">0</strong></p>
@@ -48,4 +49,6 @@ permalink: /
   update();
 </script>
 ```
+=======
+>>>>>>> upstream/main
 </script>

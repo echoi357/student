@@ -50,7 +50,11 @@ Notes:
 
 Example (Chillguy spritesheet):
 
+<<<<<<< HEAD
 ![Chillguy Spritesheet](/images/gamify/chillguy.png)
+=======
+![Chillguy Spritesheet]({{ site.baseurl }}/images/projects/gamebuilder/sprites/chillguy.png)
+>>>>>>> upstream/main
 
 - Supported image extensions: png, jpg, jpeg, gif, webp, bmp.
 

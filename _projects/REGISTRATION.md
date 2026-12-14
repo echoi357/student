@@ -10,12 +10,20 @@ Projects use a nested category structure such as `_projects/games/<project-name>
 
 ### 1. Registry File: `.makeprojects`
 
+<<<<<<< HEAD
 A simple text file in the root listing enabled projects:
+=======
+A simple text file at `_projects/.makeprojects` lists enabled projects:
+>>>>>>> upstream/main
 
 ```text
 # Project Auto-Registration
 # Projects are organized by category
 games/cs-pathway:dev
+<<<<<<< HEAD
+=======
+systems/gamebuilder:dev,website
+>>>>>>> upstream/main
 lessons/collision-mechanics
 systems/student-management
 ```
@@ -27,12 +35,22 @@ systems/student-management
 - Lines starting with `#` are comments
 - Blank lines ignored
 - Must have corresponding Makefile at path
+<<<<<<< HEAD
 - Optional `:dev` suffix for auto-build in dev mode
+=======
+- Optional comma-separated tags after `:`; use no spaces in the tag list.
+  Tags match exactly and their order does not matter.
+- `dev` selects the default `make dev` projects. `website` selects additional
+  projects for `make website`. `business` and `education` are reserved for
+  future kit selection, with assignments still to be decided.
+- A project without tags remains registered for full builds.
+>>>>>>> upstream/main
 
 **Supported Structure:**
 
 - `_projects/<category>/<project-name>/Makefile` → registered as `<category>/<project-name>`
 
+<<<<<<< HEAD
 ### 2. Auto-Include in Makefile
 
 The Makefile reads `.makeprojects` and includes each project:
@@ -56,6 +74,14 @@ The Makefile reads `.makeprojects` and includes each project:
 3. Prepends `_projects/` and appends `/Makefile`
 4. Resolves `category/project` to `_projects/category/project/Makefile`
 5. Uses `-include` (silent if file missing)
+=======
+### 2. Project selection in the Makefile
+
+The root Makefile reads the registry, selects projects by tag, and invokes
+each project's Makefile. It generates that Makefile from the shared template
+when needed. `make website` includes the normal dev set and the `website`
+set, plus OCS-in-a-Kit for the preview itself.
+>>>>>>> upstream/main
 
 ### 3. No Project-Specific Targets in Makefile
 
@@ -170,6 +196,14 @@ its cached outputs on the next assets build. Examples: `systems/topics` and
 `systems/capstone`.
 Validate with `bundle exec ruby scripts/test_system_project_distribution.rb`.
 
+<<<<<<< HEAD
+=======
+For an uncached legacy post, an individual file mapping can declare `"legacy":
+"_posts/projects/<name>/<dated-file>.md"`. Publication removes it only if it
+is untracked and identical to the mapped source; otherwise it stops for review.
+This is for migrating old generated pages, not for tracked or authored posts.
+
+>>>>>>> upstream/main
 ### CSA Curriculum Source Ownership
 
 CSA sources are registered lesson projects under `lessons/cs112`, `lessons/cs113`,
@@ -753,6 +787,7 @@ auto-watch-projects:
 
 REGISTERED_PROJECTS := $(shell grep -v '^\#' .makeprojects | grep -v '^$$')
 ```
+<<<<<<< HEAD
 
 ### Project Metadata
 
@@ -888,3 +923,5 @@ docs-only-project
    ```
 
 **Note:** The `make dev` target should be minimal by default. Only essential projects (e.g., `cs-pathway`) are included unless explicitly enabled.
+=======
+>>>>>>> upstream/main

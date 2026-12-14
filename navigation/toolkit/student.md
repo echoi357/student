@@ -27,7 +27,11 @@ permalink: /student
       <p>Submit assignments on this simple and easy-to-use user interface that is fed directly to Mr. Mortensen.</p>
     </div>
   </a>
+<<<<<<< HEAD
   <a href="{{site.baseurl}}/student/calendar" class="toolkit-button" data-description="Never lose track of your assignments again with the Assignment Integrated Calendar!">
+=======
+  <a href="{{site.baseurl}}/calendar" class="toolkit-button" data-description="Never lose track of your assignments again with the Assignment Integrated Calendar!">
+>>>>>>> upstream/main
     <img src="{{site.baseurl}}/images/toolkit-nav-buttons/calendar.png" alt="Calendar" />
     <span class="button-name">Calendar</span>
     <div class="description">
@@ -35,7 +39,11 @@ permalink: /student
     </div>
   </a>
   
+<<<<<<< HEAD
   <a href="{{site.baseurl}}/student/calendar" class="toolkit-button" data-description="Never lose track of your assignments again with the Assignment Integrated Calendar!">
+=======
+  <a href="{{site.baseurl}}/calendar" class="toolkit-button" data-description="Never lose track of your assignments again with the Assignment Integrated Calendar!">
+>>>>>>> upstream/main
     <img src="{{site.baseurl}}/images/toolkit-nav-buttons/calendar.png" alt="Calendar" />
     <span class="button-name">Calendar</span>
     <div class="description">

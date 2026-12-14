@@ -1,6 +1,10 @@
 ---
 layout: opencs
+<<<<<<< HEAD
 title: Onboarding Adventure
+=======
+title: Onboard
+>>>>>>> upstream/main
 description: Explore the CS Pathway through games and hands-on challenges.
 permalink: /onboarding/
 full_width: true
@@ -13,7 +17,11 @@ hide: true
 <section class="onboarding" data-onboarding data-baseurl="{{ site.baseurl | escape }}">
   <header>
     <h1 class="onboarding__title">Onboarding Adventure</h1>
+<<<<<<< HEAD
     <p><a href="{{ '/cs-pathway' | relative_url }}">Open the original CS Pathway</a></p>
+=======
+    <p><a href="{{ '/' | relative_url }}">Explore Open Coding Society</a></p>
+>>>>>>> upstream/main
   </header>
   <p role="status" data-onboarding-status>Loading your journey...</p>
   <div data-onboarding-intro hidden>

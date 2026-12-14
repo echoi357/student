@@ -64,7 +64,11 @@ class CalendarTickerIncludeTest < Minitest::Test
     wrapper = Nokogiri::HTML.fragment(html).at_css("div[data-ocs-calendar-ticker]")
     assert wrapper, "the wrapper CalendarTicker looks for"
     assert_equal "csp", wrapper["data-course"]
+<<<<<<< HEAD
     assert_equal "/preview/student/calendar", wrapper["data-calendar-url"]
+=======
+    assert_equal "/preview/calendar", wrapper["data-calendar-url"]
+>>>>>>> upstream/main
     assert wrapper.key?("hidden"), "hidden until there is something to show"
 
     section = wrapper.at_css("section.ocs__ticker")

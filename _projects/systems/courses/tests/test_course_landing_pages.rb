@@ -87,7 +87,11 @@ Dir.mktmpdir("course-landing-") do |source|
     "includes_dir" => File.join(source, "_includes"),
     "config" => [], "plugins" => [], "baseurl" => "/preview", "quiet" => true,
     "incremental" => false, "default_course" => "csse",
+<<<<<<< HEAD
     "minima" => { "nav_pages" => ["navigation/course.md"] }
+=======
+    "minima" => { "nav_pages" => ["navigation/projects/courses/course.md"] }
+>>>>>>> upstream/main
   ))
   site.process
 
@@ -106,7 +110,11 @@ Dir.mktmpdir("course-landing-") do |source|
     assert(chat["aria-label"] == "#{course.upcase} Announcements",
            "#{course} announcements keep their name for screen readers")
     tools = chat.at_css('[data-hook="calendar-tools"]')
+<<<<<<< HEAD
     assert(tools&.at_css('a.ocs__btn[href="/preview/student/calendar"] > i.fa-calendar') &&
+=======
+    assert(tools&.at_css('a.ocs__btn[href="/preview/calendar"] > i.fa-calendar') &&
+>>>>>>> upstream/main
            tools.at_css("#announcementChatStatusPill"),
            "#{course} hands its calendar button and connection pill to the week calendar's row")
     assert(!home.include?('class="timeline-container"'), "#{course} has no duplicate sprint timeline")

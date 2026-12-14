@@ -2,7 +2,11 @@
 // theme. `session` is a FlaskSession, or a SpringSession on a site that also runs Spring, and
 // `spring` is the Spring backend or null. It is published to assets/js/login/, so the site header's
 // starter passes these and every shared helper it needs.
+<<<<<<< HEAD
 export function startNavbarLogin({ session, spring, baseurl, pythonURI, fetchOptions, addLoginReturn, FormatConverter, courseEntry }) {
+=======
+export function startNavbarLogin({ session, spring, baseurl, pythonURI, fetchOptions, addLoginReturn, FormatConverter, courseEntry, profileEnabled = true }) {
+>>>>>>> upstream/main
     const { updateNavigation, updateCourseEntry } = courseNavigation({ baseurl, pythonURI, fetchOptions, courseEntry });
 
     console.log("login.js loaded");
@@ -32,7 +36,11 @@ export function startNavbarLogin({ session, spring, baseurl, pythonURI, fetchOpt
                                                <hr style="margin: 4px 0;">`
                                 : ''
                             }
+<<<<<<< HEAD
                                     <a href="${baseurl}/profile">Profile</a>
+=======
+                                    ${profileEnabled ? `<a href="${baseurl}/profile">Profile</a>` : ''}
+>>>>>>> upstream/main
                                     <a href="${baseurl}/logout">Logout</a>
                                 </div>
                             </div>
@@ -161,7 +169,11 @@ export function startNavbarLogin({ session, spring, baseurl, pythonURI, fetchOpt
 }
 
 // The navbar's course link, chosen with Courses' course-entry rules from the student's classes.
+<<<<<<< HEAD
 export function courseNavigation({ baseurl, pythonURI, fetchOptions, courseEntry: { savedCourse, selectEntryCourse, courseEntryUrl } }) {
+=======
+export function courseNavigation({ baseurl, pythonURI, fetchOptions, courseEntry }) {
+>>>>>>> upstream/main
     // Update navigation based on login status and courses
     async function updateNavigation(isLoggedIn) {
         const trigger = document.querySelector('.trigger');
@@ -173,6 +185,10 @@ export function courseNavigation({ baseurl, pythonURI, fetchOptions, courseEntry
         // Only the course entry changes with enrollment.
         const links = trigger.querySelectorAll('[data-course-entry]');
         console.log("Found links:", links.length);
+<<<<<<< HEAD
+=======
+        if (!links.length || !courseEntry) return;
+>>>>>>> upstream/main
 
         if (!isLoggedIn) {
             updateCourseEntry(links);
@@ -203,6 +219,11 @@ export function courseNavigation({ baseurl, pythonURI, fetchOptions, courseEntry
     }
 
     function updateCourseEntry(links, classes = []) {
+<<<<<<< HEAD
+=======
+        if (!courseEntry) return;
+        const { savedCourse, selectEntryCourse, courseEntryUrl } = courseEntry;
+>>>>>>> upstream/main
         links.forEach(link => {
             const course = selectEntryCourse(classes, savedCourse(), link.dataset.defaultCourse);
             link.href = courseEntryUrl(baseurl, course);

@@ -12,7 +12,11 @@
  * items have their own `fields`. Field types are text, number, checkbox,
  * choice and image. Each template lists its own pictures in `assets`, as
  * named groups of `{ name, src }` (for example Racing's `tracks` and `cars`);
+<<<<<<< HEAD
  * `src` is a site path to an image the base game already publishes. An image
+=======
+ * `src` is a site path to a GameBuilder-owned image. An image
+>>>>>>> upstream/main
  * field names the group it chooses from with `assetGroup`. A template with
  * `barriers: true` also uses the shared spline barrier panel; its options then
  * hold a `barriers` list like the RPG builder's. A list may set `draw` to
@@ -36,7 +40,11 @@ function fail(message) {
   throw new TypeError(`Invalid game templates: ${message}`);
 }
 
+<<<<<<< HEAD
 // A site path such as /images/platformer/sprites/knight.png that stays on the site.
+=======
+// A site path that stays on the site.
+>>>>>>> upstream/main
 function isSitePath(src) {
   return typeof src === 'string' && src.startsWith('/') && !src.startsWith('//')
     && !src.includes('\\') && !src.split('/').includes('..');

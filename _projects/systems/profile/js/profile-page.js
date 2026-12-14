@@ -13,13 +13,18 @@ import { initialsOf, setupSteps } from './profile-model.js';
 
 const byId = id => document.getElementById(id);
 
+<<<<<<< HEAD
 function renderIdentity(user) {
+=======
+function renderIdentity(user, coursesEnabled) {
+>>>>>>> upstream/main
     const name = user.name?.trim() || 'Your profile';
     byId('profileName').textContent = name;
     const avatar = byId('profileAvatar');
     avatar.textContent = initialsOf(user.name);
     avatar.title = name;
     byId('profileHandle').textContent = [user.uid && `@${user.uid}`, user.email].filter(Boolean).join(' · ');
+<<<<<<< HEAD
     byId('profileSchool').textContent = user.school || '';
 }
 
@@ -28,6 +33,16 @@ function createSetupChecklist(list, usesSpring) {
     const state = {};
     function render() {
         list.replaceChildren(...setupSteps(state, { usesSpring }).map(step => {
+=======
+    if (coursesEnabled) byId('profileSchool').textContent = user.school || '';
+}
+
+// Returns update(partial): merge what one part of the page learned and redraw the list.
+function createSetupChecklist(list, usesSpring, coursesEnabled) {
+    const state = {};
+    function render() {
+        list.replaceChildren(...setupSteps(state, { usesSpring, coursesEnabled }).map(step => {
+>>>>>>> upstream/main
             const item = document.createElement('li');
             const mark = document.createElement('span');
             mark.className = 'ocs__check';
@@ -71,8 +86,13 @@ function readCourses() {
     }
 }
 
+<<<<<<< HEAD
 export function initProfilePage({ profile }) {
     const updateSetup = createSetupChecklist(byId('profileSetup'), profile.usesSpring);
+=======
+export function initProfilePage({ profile, coursesEnabled = true }) {
+    const updateSetup = createSetupChecklist(byId('profileSetup'), profile.usesSpring, coursesEnabled);
+>>>>>>> upstream/main
     const report = part => error => console.error(`Error starting the ${part}:`, error);
 
     initAccountForm({
@@ -80,6 +100,7 @@ export function initProfilePage({ profile }) {
         form: byId('profileSettingsForm'),
         saveButton: byId('saveChangesBtn'),
         status: byId('saveStatus'),
+<<<<<<< HEAD
         onSaved: renderIdentity,
     }).then(user => {
         if (user) renderIdentity(user);
@@ -94,6 +115,25 @@ export function initProfilePage({ profile }) {
         courses: readCourses(),
         onChange: classes => updateSetup({ classes }),
     }).catch(report('classes'));
+=======
+        coursesEnabled,
+        onSaved: user => renderIdentity(user, coursesEnabled),
+    }).then(user => {
+        if (user) renderIdentity(user, coursesEnabled);
+    }).catch(report('account form'));
+
+    if (coursesEnabled) {
+        initClasses({
+            profile,
+            list: byId('classesContainer'),
+            form: byId('addClassForm'),
+            select: byId('addClassSelect'),
+            status: byId('classesStatus'),
+            courses: readCourses(),
+            onChange: classes => updateSetup({ classes }),
+        }).catch(report('classes'));
+    }
+>>>>>>> upstream/main
 
     initPersonas({
         profile,

@@ -29,7 +29,12 @@ hosted directly in the shared `opencsplus` layout. The page holds:
 - one starter script that imports the shared helpers with the `site.baseurl` path,
   builds the profile with `createProfile(createBackends({ pythonURI, javaURI,
   fetchOptions, springEnabled }))` (see Profile classes below), and calls
+<<<<<<< HEAD
   `initProfilePage({ profile })`
+=======
+  `initProfilePage({ profile, coursesEnabled })`, with `coursesEnabled` derived from
+  `site.courses_enabled` (enabled unless explicitly false).
+>>>>>>> upstream/main
 
 The shared sidebar reads `data/profile_sidebar.yml` by default, including on
 toolkit pages, and appends `data/mentor_sidebar.yml` for mentor view. Both
@@ -44,6 +49,13 @@ Each module runs one part of the page. They get the profile, never a URL or
 no course groups to keep in step, and `profile-page.js` doesn't start Face ID or watch
 the Gist card, because `profile.usesSpring` is false.
 
+<<<<<<< HEAD
+=======
+When courses are disabled, the page omits school and student ID controls, course data,
+Classes and its setup step. The account form saves only visible fields; class loading
+and Spring course-group synchronization are not started. Existing values remain saved.
+
+>>>>>>> upstream/main
 | Module | Runs | Uses |
 |---|---|---|
 | `profile-page.js` | Starts the others; the top card and its setup checklist | `profile.usesSpring` |
@@ -60,8 +72,13 @@ the Gist card, because `profile.usesSpring` is false.
 
 ## Profile classes
 
+<<<<<<< HEAD
 `FlaskProfile` is the core every site has (OCS for Business). `SpringProfile extends
 FlaskProfile` for sites that also run Spring (OCS for Education), the same way Login's
+=======
+`FlaskProfile` is the core every site has. `SpringProfile extends
+FlaskProfile` for sites that also run Spring (including Business and Education), the same way Login's
+>>>>>>> upstream/main
 `SpringSession` extends `FlaskSession`. Both send their requests through Login's
 `Backend` (`assets/js/login/backend.js`), which the starter makes with `createBackends`,
 and `createProfile` picks `SpringProfile` only when there is a Spring backend.
@@ -90,8 +107,13 @@ requests, and the browser's own text when no answer arrived.
 
 Each part saves on its own, so no single Save button covers the whole page:
 
+<<<<<<< HEAD
 - Account's Save covers only its five fields: name, User ID, email, student ID and
   high school.
+=======
+- Account's Save covers name, User ID and email, plus student ID and high school when
+  courses are enabled.
+>>>>>>> upstream/main
 - Adding or removing a course, picking a persona, saving a check-in, registering
   a face and saving a Gist token each save right away.
 - Gemini and Groq keys also save independently, including from Gist and Account saves.

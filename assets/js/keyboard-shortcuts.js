@@ -13,7 +13,11 @@
 class KeyboardShortcutsManager {
     constructor() {
         this.shortcuts = {
+<<<<<<< HEAD
             'KeyC': '/student/calendar',
+=======
+            'KeyC': '/calendar',
+>>>>>>> upstream/main
             'KeyH': '/',               // home page
             'KeyP': '/profile',        // profile page
             'KeyS': '/student',        // student toolkit

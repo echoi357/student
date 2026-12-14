@@ -448,7 +448,11 @@ const assets = {
       death: { row: 20, frames: 5 },
     },
     narwhalboss: {
+<<<<<<< HEAD
       src: "/images/platformer/sprites/narwhal_boss.png",
+=======
+      src: "/images/projects/gamebuilder/templates/platform/sprites/narwhal_boss.png",
+>>>>>>> upstream/main
       width: 64,
       height: 64,
       scaleSize: 320,

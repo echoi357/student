@@ -6,7 +6,11 @@ export function startLoginPage({
     session, pythonURI, javaURI, fetchOptions, GOOGLE_CLIENT_ID, loginReturnPath,
     reverifyNeeded, staffMustVerify, reverify,
     SPRING_PASSWORD_RULES, meetsSpringPasswordRules, attachPasswordChecklist,
+<<<<<<< HEAD
     baseurl,
+=======
+    baseurl, profileEnabled = true,
+>>>>>>> upstream/main
 }) {
 
     // Capture once so failed attempts and verification steps retain the destination.
@@ -384,7 +388,11 @@ export function startLoginPage({
                     return;
                 }
                 if (springLoggedIn) {
+<<<<<<< HEAD
                     window.location.href = returnPath || `${baseurl}/profile`;
+=======
+                    window.location.href = returnPath || (profileEnabled ? `${baseurl}/profile` : `${baseurl}/`);
+>>>>>>> upstream/main
                     return;
                 }
                 stayOnPage();
@@ -421,7 +429,11 @@ export function startLoginPage({
     // account still works, so say so and let them carry on.
     function showStaffVerifyNotice(finish) {
         const messageEl = document.getElementById('message');
+<<<<<<< HEAD
         const carryOn = springLink(`${baseurl}/profile`, 'Continue');
+=======
+        const carryOn = springLink(profileEnabled ? `${baseurl}/profile` : `${baseurl}/`, 'Continue');
+>>>>>>> upstream/main
         carryOn.addEventListener('click', (event) => {
             event.preventDefault();
             finish();

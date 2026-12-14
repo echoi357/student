@@ -82,7 +82,11 @@
  * this.gameEnv.stats.coinsCollected++;
  */
 
+<<<<<<< HEAD
 import { javaURI, fetchOptions } from '../../api/config.js';
+=======
+import { javaURI, fetchOptions, springEnabled } from '../../api/config.js';
+>>>>>>> upstream/main
 
 export default class GameEnvScore {
     constructor(gameEnv) {
@@ -244,7 +248,11 @@ export default class GameEnvScore {
      * Uses API chaining pattern for elegant error handling
      */
     _getLoggedInUser() {
+<<<<<<< HEAD
         if (!javaURI) {
+=======
+        if (!springEnabled || !javaURI) {
+>>>>>>> upstream/main
             console.debug(`${this.classId}:`, this.ERROR_HANDLERS.BACKEND_NOT_CONFIGURED.message);
             return Promise.resolve(null);
         }
@@ -316,7 +324,11 @@ export default class GameEnvScore {
      * Uses API chaining pattern with centralized error handling
      */
     _saveStatsToServer() {
+<<<<<<< HEAD
         if (!javaURI) {
+=======
+        if (!springEnabled || !javaURI) {
+>>>>>>> upstream/main
             return Promise.reject(new Error(this.ERROR_HANDLERS.BACKEND_NOT_CONFIGURED.message));
         }
 
@@ -379,7 +391,11 @@ export default class GameEnvScore {
         console.log(`${this.classId}: ${cv} = ${currentScore}`, this.gameEnv.stats);
 
         // If backend not configured, return rejected promise
+<<<<<<< HEAD
         if (!javaURI) {
+=======
+        if (!springEnabled || !javaURI) {
+>>>>>>> upstream/main
             console.warn(`${this.classId}:`, this.ERROR_HANDLERS.BACKEND_NOT_CONFIGURED.message);
             alert(this.ERROR_HANDLERS.BACKEND_NOT_CONFIGURED.userMessage);
             buttonEl.disabled = false;

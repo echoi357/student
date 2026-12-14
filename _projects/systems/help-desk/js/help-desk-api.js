@@ -20,6 +20,10 @@ export class HelpDeskApiError extends Error {
 /** The Help Desk's requests to Spring. Each resolves to Spring's JSON. */
 export class HelpDeskApi {
   static PATH = '/api/help-desk';
+<<<<<<< HEAD
+=======
+  static UNAVAILABLE = 'The Help Desk isn’t running on this site’s server yet. Ask your teacher to update the backend.';
+>>>>>>> upstream/main
 
   #javaURI;
   #fetchOptions;
@@ -35,7 +39,13 @@ export class HelpDeskApi {
     if (!javaURI) throw new Error('HelpDeskApi needs javaURI from config.js');
     this.#javaURI = javaURI;
     this.#fetchOptions = fetchOptions || {};
+<<<<<<< HEAD
     this.#fetch = fetchImpl;
+=======
+    // Called as a plain function: the browser's fetch refuses to run as another object's method
+    // ("Illegal invocation"), which is how a stored this.#fetch(...) would call it.
+    this.#fetch = (...args) => fetchImpl.call(globalThis, ...args);
+>>>>>>> upstream/main
   }
 
   /** @returns {Promise<object>} the signed-in person; rejects 401 when nobody is signed in */
@@ -116,6 +126,14 @@ export class HelpDeskApi {
     } catch {
       // A proxy's error page isn't JSON; the status below still says what failed.
     }
+<<<<<<< HEAD
+=======
+    // Spring's own 404 for a route it doesn't have ({status, error: "Not Found", path}), unlike the Help Desk's
+    // "No such help request": the server hasn't been updated with the Help Desk.
+    if (response.status === 404 && !absolute && (!payload?.error || payload.error === 'Not Found' || payload.path)) {
+      throw new HelpDeskApiError(HelpDeskApi.UNAVAILABLE, 404, 'unavailable');
+    }
+>>>>>>> upstream/main
     if (!response.ok) {
       throw new HelpDeskApiError(payload?.error || `The Help Desk answered HTTP ${response.status}.`,
         response.status, typeof payload?.reason === 'string' ? payload.reason : '');

@@ -115,7 +115,11 @@ if (typeof CodeMirror !== 'undefined' && !CodeMirror.modes['pseudocode']) {
 
 <script type="module">
 import { BaseRunner, CodeExecutor, PseudocodeExecutor, RobotExecutor } from '{{site.baseurl}}/assets/js/pages/runners/index.js';
+<<<<<<< HEAD
 import { pythonURI, javaURI, fetchOptions } from '{{site.baseurl}}/assets/js/api/config.js';
+=======
+import { pythonURI, javaURI, fetchOptions, springEnabled } from '{{site.baseurl}}/assets/js/api/config.js';
+>>>>>>> upstream/main
 
 (function() {
   const container = document.getElementById('runner-{{ include.runner_id }}');
@@ -155,6 +159,10 @@ import { pythonURI, javaURI, fetchOptions } from '{{site.baseurl}}/assets/js/api
     pythonURI,
     javaURI,
     fetchOptions,
+<<<<<<< HEAD
+=======
+    springEnabled,
+>>>>>>> upstream/main
   });
 
   const pseudoExecutor = new PseudocodeExecutor({

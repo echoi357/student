@@ -86,7 +86,11 @@ function answerFor(state, key, body) {
 
 // The elements index.md gives the modules. The Face ID card is built only on a Spring
 // site, as in the layout. The page's setup list ignores the Gist card when it isn't there.
+<<<<<<< HEAD
 function buildPage({ spring }) {
+=======
+function buildPage({ spring, coursesEnabled = true }) {
+>>>>>>> upstream/main
     const { document, window } = installFakeDom();
     document.getElementById = (id) => document.documentElement.querySelector(`[id="${id}"]`);
     // Messages' fake DOM has no prepend() or firstElementChild, which the persona cards use.
@@ -112,6 +116,7 @@ function buildPage({ spring }) {
         return node;
     };
     const { body } = document;
+<<<<<<< HEAD
     add(body, 'script', 'profileCourses').textContent = JSON.stringify(COURSES);
     for (const [tag, id] of [['abbr', 'profileAvatar'], ['h2', 'profileName'], ['p', 'profileHandle'], ['p', 'profileSchool'], ['ul', 'profileSetup']]) add(body, tag, id);
     const account = add(body, 'form', 'profileSettingsForm');
@@ -124,6 +129,24 @@ function buildPage({ spring }) {
     add(addClass, 'select', 'addClassSelect');
     add(addClass, 'button', 'addClassBtn', { type: 'submit' });
     add(body, 'p', 'classesStatus', { hidden: '' });
+=======
+    if (coursesEnabled) add(body, 'script', 'profileCourses').textContent = JSON.stringify(COURSES);
+    for (const [tag, id] of [['abbr', 'profileAvatar'], ['h2', 'profileName'], ['p', 'profileHandle'], ['ul', 'profileSetup']]) add(body, tag, id);
+    if (coursesEnabled) add(body, 'p', 'profileSchool');
+    const account = add(body, 'form', 'profileSettingsForm');
+    add(account, 'p', 'saveStatus');
+    add(account, 'button', 'saveChangesBtn', { type: 'submit' });
+    for (const id of ['nameChangeInput', 'uidChangeInput', 'emailChangeInput']) add(account, 'input', id);
+    if (coursesEnabled) {
+        add(account, 'input', 'sidChangeInput');
+        add(account, 'select', 'schoolChangeInput');
+        add(body, 'ul', 'classesContainer');
+        const addClass = add(body, 'form', 'addClassForm');
+        add(addClass, 'select', 'addClassSelect');
+        add(addClass, 'button', 'addClassBtn', { type: 'submit' });
+        add(body, 'p', 'classesStatus', { hidden: '' });
+    }
+>>>>>>> upstream/main
     add(body, 'span', 'personaProgress');
     add(body, 'button', 'personaEditBtn', { hidden: '' });
     add(body, 'div', 'personaSelectionContainer');
@@ -150,11 +173,19 @@ function buildPage({ spring }) {
 }
 
 // Opens /profile on a site with or without Spring, as the layout's starter does, and waits for it to load.
+<<<<<<< HEAD
 async function openProfile({ spring, refuse = {} }) {
     logged.length = 0;
     const { state, requests } = servers({ spring, refuse });
     const byId = buildPage({ spring });
     initProfilePage({ profile: createProfile(createBackends({ pythonURI: FLASK, javaURI: SPRING, fetchOptions, springEnabled: spring })) });
+=======
+async function openProfile({ spring, refuse = {}, coursesEnabled = true }) {
+    logged.length = 0;
+    const { state, requests } = servers({ spring, refuse });
+    const byId = buildPage({ spring, coursesEnabled });
+    initProfilePage({ profile: createProfile(createBackends({ pythonURI: FLASK, javaURI: SPRING, fetchOptions, springEnabled: spring })), coursesEnabled });
+>>>>>>> upstream/main
     await settle();
     return { state, requests, byId };
 }
@@ -230,6 +261,28 @@ test("with Spring, Save sends the edited field to Flask and to Spring's copy", a
     assert.deepEqual(logged, []);
 });
 
+<<<<<<< HEAD
+=======
+test('without courses, Profile saves account edits without changing school or class data', async () => {
+    const { state, requests, byId } = await openProfile({ spring: true, coursesEnabled: false });
+    assert.equal(byId('profileSchool'), null);
+    assert.equal(byId('schoolChangeInput'), null);
+    assert.equal(byId('sidChangeInput'), null);
+    assert.equal(byId('classesContainer'), null);
+    assert.deepEqual(setupList(byId), ['○Persona1 of 4', '○Face IDNot set', '○GitHubChecking…']);
+    await editAndSave(byId, 'emailChangeInput', 'ada@new.example');
+    assert.deepEqual(writes(requests), [
+        [`PUT ${FLASK}/api/user`, { email: 'ada@new.example' }],
+        [`POST ${SPRING}/api/person/update`, { email: 'ada@new.example' }],
+    ]);
+    assert.equal(state.user.school, 'Del Norte High School');
+    assert.equal(state.user.sid, '1234567');
+    assert.deepEqual(state.classes, ['CSA']);
+    assert.equal(requests.some(({ key }) => key.includes('/api/user/class') || key.includes('/class-memberships')), false);
+    assert.deepEqual(logged, []);
+});
+
+>>>>>>> upstream/main
 test("with Spring, the course groups follow the student's classes on load and after each change", async () => {
     const { requests, byId } = await openProfile({ spring: true });
     await addClass(byId, 'CSP');

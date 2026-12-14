@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+<<<<<<< HEAD
 import { runInNewContext } from 'node:vm';
+=======
+>>>>>>> upstream/main
 import { CHALLENGES, challengeById, challengeStatus, viewerPath } from '../js/onboarding-data.js';
 import { OnboardingStore } from '../js/onboarding-store.js';
 import { FlaskProfile } from '../../profile/js/profile-backend.js';
@@ -54,6 +57,7 @@ test('card labels say "unlock" only for games with a gate', () => {
   assert.equal(label('ui-builder'), 'Open builder');
 });
 
+<<<<<<< HEAD
 test('home redirects to onboarding while retaining the special host destination', () => {
   const source = readFileSync(new URL('../../../../index.md', import.meta.url), 'utf8');
   const script = source.match(/<script>([\s\S]*?)<\/script>/)[1]
@@ -69,6 +73,8 @@ test('home redirects to onboarding while retaining the special host destination'
   }
 });
 
+=======
+>>>>>>> upstream/main
 test('cards use distinct available illustrations rather than game backgrounds', () => {
   assert.equal(new Set(CHALLENGES.map(item => item.image)).size, CHALLENGES.length);
   for (const challenge of CHALLENGES) {

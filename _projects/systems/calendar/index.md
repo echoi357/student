@@ -1,6 +1,10 @@
 ---
 title: Calendar
+<<<<<<< HEAD
 permalink: /student/calendar
+=======
+permalink: /calendar
+>>>>>>> upstream/main
 tailwind: true
 layout: opencsplus
 active_tab: calendar

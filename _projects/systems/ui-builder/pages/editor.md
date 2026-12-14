@@ -28,7 +28,12 @@ Messages' group rules, the kanban board's address check) are imported here and p
 <script type="module">
   import * as config from '{{ site.baseurl }}/assets/js/api/config.js';
   import * as richText from '{{ site.baseurl }}/assets/js/chat/rich-text.js';
+<<<<<<< HEAD
   import * as messagesModel from '{{ site.baseurl }}/assets/js/projects/messages/messages-model.js';
+=======
+  {% if site.messages_enabled != false %}import * as messagesModel from '{{ site.baseurl }}/assets/js/projects/messages/messages-model.js';
+  {% else %}const messagesModel = {};{% endif %}
+>>>>>>> upstream/main
   import { parseBoardUrl } from '{{ site.baseurl }}/assets/js/kanban-board.js';
   import { readRegistry } from '{{ site.baseurl }}/assets/js/projects/ui-builder/registry.js';
   import { DraftStore } from '{{ site.baseurl }}/assets/js/projects/ui-builder/draft-store.js';

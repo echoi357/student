@@ -8,7 +8,11 @@ same way they reach a direct message.
 
 | File | What it does |
 | --- | --- |
+<<<<<<< HEAD
 | `navigation/dm.md` | The page (`/dm`), its thread panel and its nine dialogs, styled by `sass/` under `.dm`. It fills the window under the site header: `full_width: true` widens the layout, and a few lines of inline script measure the header into `--dm-top` and, on a phone, swap the list for the open conversation. The message list keeps the `chat-*` class names the course chats use, but none of their `.announcement-chat` rules. |
+=======
+| `pages/dm.md` | The page (`/dm`), published to `navigation/projects/messages/dm.md`, its thread panel and its nine dialogs, styled by `sass/` under `.dm`. It fills the window under the site header: `full_width: true` widens the layout, and a few lines of inline script measure the header into `--dm-top` and, on a phone, swap the list for the open conversation. The message list keeps the `chat-*` class names the course chats use, but none of their `.announcement-chat` rules. |
+>>>>>>> upstream/main
 | `navigation/groups-redirect.md`, `navigation/group-dashboard-redirect.md` | `/student/groups/` and `/student/groups/dashboard/` send people to `/dm`. |
 | `js/messages-page.js` | Starts the page: who is signed in, the two lists, opening a conversation, the group header buttons, the keyboard shortcuts, the socket. |
 | `js/conversation-embed.js` | One group chat or direct message inside another page, such as a UI Builder page. See [Embedding a conversation](#embedding-a-conversation). |
@@ -45,7 +49,11 @@ same way they reach a direct message.
 | `js/code-composer.js` | `CodeComposer`: the code box `/code` and `/gist` open above the composer. |
 | `js/help-dialog.js`, `js/shortcuts.js` | `HelpDialog` and `Shortcuts`: `/help`'s list of every command and key, and the keys themselves. |
 | `js/message-search.js` | The search box in a direct message's header: debounced query for that chat, matches listed under the header with the match marked, and jumping to the one picked. |
+<<<<<<< HEAD
 | `js/schedule-model.js` | "Add to calendar" without the page: the plain text of a message, the date and time it mentions (today, Friday, Nov 20, 3pm...), a starting title, and the request Spring's calendar takes. A message is turned into text once, and the description it writes holds no raw `<`, because `/student/calendar` shows a description as HTML. |
+=======
+| `js/schedule-model.js` | "Add to calendar" without the page: the plain text of a message, the date and time it mentions (today, Friday, Nov 20, 3pm...), a starting title, and the request Spring's calendar takes. A message is turned into text once, and the description it writes holds no raw `<`, because `/calendar` shows a description as HTML. |
+>>>>>>> upstream/main
 | `js/schedule-dialog.js` | The dialog opened by the calendar button on a message: title, day and optional time, then saves one event to your own calendar. A reply's `[[reply:...]]` marker is left out of the text (`richText.stripChatMarkers`). |
 | `js/chat-socket.js` | The STOMP-over-SockJS connection to Spring's `/ws-chat`, one for `/dm` and one for each embed. A DM also follows its status topic (`follow(topic, onEvent, { statusTopic, onStatus })`). The Help Desk reuses it for `/topic/help-desk`. |
 | `js/typing-indicator.js` | `TypingIndicator` (the "Grace is typing…" line under the composer, `role=status`) and `TypingSignal` (tells Spring you started or stopped typing, at most every 3 s, and stops after 5 s idle, on send, on edit and when you leave the conversation). |
@@ -104,8 +112,13 @@ import them by name, like the UI Builder's chat block with `mountGroupChat`.
   `POST /api/dm/conversations/{id}/typing` or `POST /api/groups/chat/{id}/typing` (Spring
   names the sender from the session, and sends at most one every 2 s), and emptying the box,
   sending, five idle seconds or leaving posts `DELETE` on the same route. Others see
+<<<<<<< HEAD
   "Grace is typing…", "Grace and Alan are typing…" or "Several people are typing…" in the
   composer's bottom margin, so nothing below moves. A DM's frames come on
+=======
+  "Grace is typing…", "Grace and Alan are typing…" or "Several people are typing…" in a small
+  line floating just above the composer, so nothing moves. A DM's frames come on
+>>>>>>> upstream/main
   `/topic/dm/{id}/status` (`typing`, `stopped-typing`), a group's on its own topic
   (`typingStartServer`, `typingStopServer`). A name goes away when that person's message
   arrives, or after 6 s with no new frame. Guest mode, read-only panes and a conversation

@@ -21,11 +21,22 @@ capstone_project:
     accessible explanations of cancer biology, biomarkers, liquid biopsies, and personalized
     care, inspired by OncologySesh's work in precision oncology.
   team: "Anika, Salma, Aashi, Jailene"
+<<<<<<< HEAD
+=======
+  product_owner: "Anika"
+  scrum_master: "Aashi"
+  team_group: "Oncology Sesh"
+>>>>>>> upstream/main
   links:
     frontend: "https://github.com/CSP-Oncology/OCS-Kit-Pages"
     backend: "https://github.com/CSP-Oncology/OCS-Kit-Flask"
 ---
 
+<<<<<<< HEAD
+=======
+{% include projects/capstone/capstone-team-chat.html calendar_first=true %}
+
+>>>>>>> upstream/main
 <!-- markdownlint-capture -->
 <!-- markdownlint-disable -->
 <div style="text-align: center; margin: 1.5rem 0 2rem;">
@@ -285,12 +296,20 @@ Source: [Sesh — organization, collaborators, contact, and news](https://www.on
 
     <div class="ocs__grid-cell">
         <strong>Salma</strong>
+<<<<<<< HEAD
         <p>Scrum Master</p>
+=======
+        <p>Developer</p>
+>>>>>>> upstream/main
     </div>
 
     <div class="ocs__grid-cell">
         <strong>Aashi</strong>
+<<<<<<< HEAD
         <p>System Architect</p>
+=======
+        <p>Scrum Master</p>
+>>>>>>> upstream/main
     </div>
 
     <div class="ocs__grid-cell ocs__grid-cell--accent">
@@ -305,8 +324,14 @@ Source: [Sesh — organization, collaborators, contact, and news](https://www.on
 
 <footer aria-label="Student team contacts">
     <small>Student team contacts<br>
+<<<<<<< HEAD
     Salma Zaghloul · Scrum Master · <a href="mailto:zaghloulsalma@hotmail.com">zaghloulsalma@hotmail.com</a><br>
     Anika Seksaria · Product Owner · <a href="mailto:anika.seksaria@gmail.com">anika.seksaria@gmail.com</a><br>
     Aashi Hegu · System Architect · <a href="mailto:aashihegu1@gmail.com">aashihegu1@gmail.com</a><br>
+=======
+    Salma Zaghloul · Developer · <a href="mailto:zaghloulsalma@hotmail.com">zaghloulsalma@hotmail.com</a><br>
+    Anika Seksaria · Product Owner · <a href="mailto:anika.seksaria@gmail.com">anika.seksaria@gmail.com</a><br>
+    Aashi Hegu · Scrum Master · <a href="mailto:aashihegu1@gmail.com">aashihegu1@gmail.com</a><br>
+>>>>>>> upstream/main
     Jailene Tang · Education Liaison · <a href="mailto:tangjailene@gmail.com">tangjailene@gmail.com</a></small>
 </footer>

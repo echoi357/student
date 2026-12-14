@@ -13,6 +13,11 @@ capstone_project:
   image: "/images/csa-chat/announcement-chat.png"
   description: "Students are extending the OCS communication system with chat, announcements, assignment discussions, direct messaging, calendar integration, and reusable presentation components. The work includes maintaining the real-time WebSocket service and connecting these features to the existing course site, backend APIs, security, and data model. Students will also develop the OCS SASS grammar—a small, purpose-built styling system for consistent, responsive, reusable components across the OCS GitHub Pages ecosystem."
   team: "Akhil, Syown, Leon, Perry, Skandan, Sathwik, Akshajh, Tarun, Samarth"
+<<<<<<< HEAD
+=======
+  product_owner: "Akhil"
+  scrum_master: "Aiden"
+>>>>>>> upstream/main
   team_group: "OCS Comm and Cap"
   links:
     frontend: "https://github.com/UGRC-CSA/Pages"
@@ -22,6 +27,10 @@ capstone_project:
 <!-- markdownlint-capture -->
 <!-- markdownlint-disable -->
 {% assign data = site.data.projects.capstone.communication_system_infograph %}
+<<<<<<< HEAD
+=======
+{% include projects/capstone/internal-project.html board_url=data.Board.url board_filter=data.Board.filter board_columns=data.Board.columns %}
+>>>>>>> upstream/main
 
 <div class="comms-infograph">
   <!-- Header Section -->
@@ -31,11 +40,14 @@ capstone_project:
     <p class="comms-description">{{ data.Description }}</p>
   </div>
 
+<<<<<<< HEAD
   <!-- Sprint Board: live from the team's GitHub project -->
   {% if data.Board %}
   {% include ocs_kanban_board.html url=data.Board.url filter=data.Board.filter columns=data.Board.columns %}
   {% endif %}
 
+=======
+>>>>>>> upstream/main
   <!-- Project Cards -->
   {% for topic in data.Topics %}
   {% if topic.link contains '://' %}
@@ -135,5 +147,8 @@ capstone_project:
   {% endif %}
 </div>
 
+<<<<<<< HEAD
 {% include projects/capstone/capstone-team-chat.html %}
+=======
+>>>>>>> upstream/main
 <!-- markdownlint-restore -->

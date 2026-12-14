@@ -9,7 +9,11 @@ hide: true
 toc: false
 ---
 
+<<<<<<< HEAD
 {% include projects/cs-pathway/cs-pathway-menu.html %}
+=======
+{% include projects/gamebuilder/gamebuilder-menu.html %}
+>>>>>>> upstream/main
 
 ## GameBuilder Documentation
 

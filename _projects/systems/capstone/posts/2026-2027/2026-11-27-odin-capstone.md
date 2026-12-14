@@ -3,19 +3,37 @@ microblog: true
 toc: false
 layout: post
 title: ODIN Diagnostics
+<<<<<<< HEAD
 description: A website for ODIN Diagnostics, makers of an eye-tracking concussion assessment headset. Built on the OCS Pages template, with every page's content served by a Flask backend.
+=======
+description: An OCS VR team website prototype for ODIN Diagnostics and potential research and technical collaboration.
+>>>>>>> upstream/main
 permalink: /capstone/odin/
 capstone_project:
   course: CSP
   school_year: "2026-2027"
   title: "ODIN Diagnostics"
+<<<<<<< HEAD
   description: "Website for ODIN Diagnostics, makers of an eye-tracking headset for concussion assessments. The Jekyll frontend handles layout with OCS SASS, and a Flask backend serves every page's text and images."
   team: "Aryan M, Chetan T, Ryden B, Aarav N, Ishaan S"
+=======
+  description: "The OCS VR team built an ODIN Diagnostics website prototype and is exploring potential research, software, and infrastructure collaboration."
+  team: "Aryan M, Chetan T, Ryden B, Aarav N, Ishaan S"
+  product_owner: "Ryden"
+  scrum_master: "Ishaan"
+  team_group: "OCS VR"
+>>>>>>> upstream/main
   links:
     frontend: https://github.com/Open-Coding-Society/ODIN_Frontend
     backend: https://github.com/Open-Coding-Society/ODIN_Backend
 ---
 
+<<<<<<< HEAD
+=======
+{% include projects/capstone/capstone-team-chat.html calendar_first=true %}
+{% include projects/capstone/ocs-vr-projects.html %}
+
+>>>>>>> upstream/main
 <!-- markdownlint-capture -->
 <!-- markdownlint-disable -->
 {% assign data = site.data.projects.capstone.odin_infograph %}
@@ -49,6 +67,20 @@ capstone_project:
 {% endif %}
 
 <div class="ocs__card">
+<<<<<<< HEAD
+=======
+<h2 class="ocs__section-title">Potential collaboration</h2>
+<p>ODIN and the team are discussing opportunities; the scope and arrangements are not yet finalized.</p>
+<ul>
+  <li><strong>Research data collection:</strong> Explore providing headsets and training so students can facilitate research testing and data collection in their communities over a semester.</li>
+  <li><strong>Software review and development:</strong> Review the headset application and testing battery, and explore dashboard, visualization and internal tool improvements.</li>
+  <li><strong>Data infrastructure:</strong> Explore databases, AWS, hosting and a future scalable cloud environment that meets applicable healthcare privacy and HIPAA requirements.</li>
+</ul>
+<p>Any research testing or data collection requires appropriate oversight, consent and privacy protections before it begins. ODIN is investigational and for research use only.</p>
+</div>
+
+<div class="ocs__card">
+>>>>>>> upstream/main
 <h2 class="ocs__section-title">The site</h2>
 <p class="ocs__lead">Each page is a shell in the frontend, filled with content from the backend.</p>
 <div class="ocs__grid ocs__grid--standard">

@@ -23,15 +23,25 @@ export class HelpDeskStart {
    * @param {HTMLSelectElement|null} [options.courseSelect] the Course Viewer's course picker
    * @param {Function} [options.fetchImpl]
    * @param {Storage|null} [options.storage]
+<<<<<<< HEAD
    * @returns {Promise<{dialog: HelpDeskDialog, me: object|null}>}
+=======
+   * @returns {Promise<{dialog: HelpDeskDialog, me: object|null}>} once the sign-in check is back; the button
+   *   works before then, showing a loading line until it is
+>>>>>>> upstream/main
    */
   static async lessonButton(button, {
     javaURI, fetchOptions, baseurl = '', createSocket = null, lessonRoot = null, courseSelect = null,
     fetchImpl = globalThis.fetch, storage = globalThis.localStorage ?? null,
   }) {
     const api = new HelpDeskApi({ javaURI, fetchOptions, fetchImpl });
+<<<<<<< HEAD
     const me = await HelpDeskStart.#signedIn(api);
     const notices = me ? new HelpDeskNotices({ uid: me.uid, storage }) : null;
+=======
+    const signedIn = HelpDeskStart.#signedIn(api);
+    let notices = null;
+>>>>>>> upstream/main
     const count = button.querySelector('[data-help-desk-count]');
     const showCount = number => {
       if (!count) return;
@@ -40,9 +50,18 @@ export class HelpDeskStart {
       button.setAttribute('aria-label', number ? `Help Desk, ${number} update${number === 1 ? '' : 's'}` : 'Help Desk');
     };
     let live = null;
+<<<<<<< HEAD
     const dialog = new HelpDeskDialog({
       opener: button,
       onFirstOpen: body => {
+=======
+    // The dialog, and the button's click, are ready at once: a slow sign-in check never leaves a dead button.
+    const dialog = new HelpDeskDialog({
+      opener: button,
+      onFirstOpen: async body => {
+        body.replaceChildren(HelpDeskStart.loading());
+        const me = await signedIn;
+>>>>>>> upstream/main
         if (!me) {
           body.replaceChildren(HelpDeskStart.signInNotice(baseurl));
           return;
@@ -50,12 +69,22 @@ export class HelpDeskStart {
         const lesson = HelpDeskStart.lessonFrom(button.dataset, { lessonRoot, courseSelect });
         const panel = new HelpDeskPanel({ root: body, api, me, lesson, baseurl, notices, onUpdate: showCount });
         panel.start();
+<<<<<<< HEAD
         live = new HelpDeskLive({ socket: createSocket?.() ?? null, onChange: () => panel.refresh() });
+=======
+        live = new HelpDeskLive({ socket: HelpDeskStart.#socket(createSocket), onChange: () => panel.refresh() });
+>>>>>>> upstream/main
         live.start();
       },
     });
     window.addEventListener('pagehide', () => live?.stop());
+<<<<<<< HEAD
     if (me) {
+=======
+    const me = await signedIn;
+    if (me) {
+      notices = new HelpDeskNotices({ uid: me.uid, storage });
+>>>>>>> upstream/main
       api.mine().then(mine => showCount(notices.changes(mine).length)).catch(() => {});
     }
     return { dialog, me };
@@ -81,7 +110,11 @@ export class HelpDeskStart {
       root, api, me, baseurl, notices: new HelpDeskNotices({ uid: me.uid, storage }),
     });
     await panel.start();
+<<<<<<< HEAD
     const live = new HelpDeskLive({ socket: createSocket?.() ?? null, onChange: () => panel.refresh() });
+=======
+    const live = new HelpDeskLive({ socket: HelpDeskStart.#socket(createSocket), onChange: () => panel.refresh() });
+>>>>>>> upstream/main
     live.start();
     window.addEventListener('pagehide', () => live.stop());
     return panel;
@@ -98,10 +131,22 @@ export class HelpDeskStart {
     const picked = courseSelect?.value && HelpDeskModel.COURSES.includes(courseSelect.value) ? courseSelect.value : '';
     const course = picked || (HelpDeskModel.COURSES.includes(data.course) ? data.course : '')
       || HelpDeskModel.courseFromPath(data.lessonUrl);
+<<<<<<< HEAD
     const headings = lessonRoot ? [...lessonRoot.querySelectorAll('h2, h3')].map(heading => heading.textContent) : [];
     return {
       url: data.lessonUrl || '/',
       title: data.lessonTitle || 'This lesson',
+=======
+    const title = data.lessonTitle || 'This lesson';
+    // The Course Viewer repeats the lesson's title as a heading; it is the whole lesson, not a part of it.
+    const sameAsTitle = text => text.replace(/\s+/g, ' ').trim().toLowerCase() === title.trim().toLowerCase();
+    const headings = lessonRoot
+      ? [...lessonRoot.querySelectorAll('h2, h3')].map(heading => heading.textContent).filter(text => !sameAsTitle(text))
+      : [];
+    return {
+      url: data.lessonUrl || '/',
+      title,
+>>>>>>> upstream/main
       course,
       parts: HelpDeskModel.lessonParts(headings, { assignment: data.assignment === 'true' }),
     };
@@ -125,6 +170,35 @@ export class HelpDeskStart {
     return notice;
   }
 
+<<<<<<< HEAD
+=======
+  /**
+   * What the dialog shows while it checks who is signed in.
+   * @returns {HTMLElement}
+   */
+  static loading() {
+    const box = document.createElement('div');
+    box.className = 'ocs__loading';
+    const spinner = document.createElement('div');
+    spinner.className = 'ocs__spinner';
+    const text = document.createElement('p');
+    text.className = 'ocs__text';
+    text.textContent = 'Loading the Help Desk…';
+    box.append(spinner, text);
+    return box;
+  }
+
+  // The live-update socket, or a promise of it, or null; a socket that can't load is no socket.
+  static #socket(createSocket) {
+    try {
+      return createSocket?.() ?? null;
+    } catch (error) {
+      console.debug('Help Desk: live updates are off', error);
+      return null;
+    }
+  }
+
+>>>>>>> upstream/main
   // The signed-in account, or null for a visitor who isn't signed in or a Spring that is down.
   static async #signedIn(api) {
     try {

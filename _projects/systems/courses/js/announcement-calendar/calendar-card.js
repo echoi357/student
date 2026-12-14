@@ -72,7 +72,11 @@ function schoolWeeks() {
 // nothing up, and its cleanups take off the listeners added here.
 async function mountCard(card, weeks, { springEnabled, run }) {
   const course = card.dataset.course || 'all';
+<<<<<<< HEAD
   const calendarUrl = card.dataset.calendarUrl || '/student/calendar';
+=======
+  const calendarUrl = card.dataset.calendarUrl || '/calendar';
+>>>>>>> upstream/main
   const sample = card.dataset.sample === 'true';
   card.setAttribute('aria-busy', 'true');
 
