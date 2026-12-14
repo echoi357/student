@@ -7,4 +7,5 @@ permalink: /
 ---
 <script>
   window.location.replace({{ '/gamify' | relative_url | jsonify }});
+  
 </script>
